@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Gallery Test</title>
+    <style>
+        body {
+            font-family: Arial;
+            padding: 40px;
+            background: #1a1a1a;
+            color: white;
+        }
+
+        button {
+            padding: 15px 30px;
+            font-size: 16px;
+            cursor: pointer;
+            background: gold;
+            border: none;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+        }
+
+        .modal.active {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            padding: 40px;
+            background: white;
+            color: black;
+        }
+
+        #status {
+            margin: 20px 0;
+            padding: 10px;
+            background: #333;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>Gallery Modal Test</h1>
+    <div id="status">Status: Waiting for JavaScript...</div>
+    <button id="openGalleryBtn">View Gallery (TEST)</button>
+
+    <div id="galleryModal" class="modal">
+        <div class="modal-content">
+            <h2>Gallery Modal Works!</h2>
+            <button id="closeModal">Close</button>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const status = document.getElementById('status');
+            status.textContent = 'Status: JavaScript Loaded!';
+
+            const btn = document.getElementById('openGalleryBtn');
+            const modal = document.getElementById('galleryModal');
+            const closeBtn = document.getElementById('closeModal');
+
+            if (btn && modal) {
+                status.textContent += ' | Button and modal found!';
+
+                btn.addEventListener('click', function () {
+                    status.textContent = 'Status: Button clicked! Opening modal...';
+                    modal.classList.add('active');
+                });
+
+                closeBtn.addEventListener('click', function () {
+                    modal.classList.remove('active');
+                    status.textContent = 'Status: Modal closed!';
+                });
+            } else {
+                status.textContent = 'ERROR: Elements not found!';
+            }
+        });
+    </script>
+</body>
+
+</html>
